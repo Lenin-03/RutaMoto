@@ -97,7 +97,7 @@ app.get('/api/health', (req, res) => {
   try {
     consultas.comprobar.get();
     res.json({ status: 'ok', aplicacion: 'RutaMoto', database: 'SQLite' });
-  } catch (error) {
+  } catch {
     res.status(503).json({ status: 'error', aplicacion: 'RutaMoto', database: 'no disponible' });
   }
 });
