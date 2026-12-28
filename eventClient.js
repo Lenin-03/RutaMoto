@@ -4,7 +4,6 @@ const EVENT_MANAGER_URL = (process.env.EVENT_MANAGER_URL || 'http://localhost:30
 const EVENT_ENDPOINT = `${EVENT_MANAGER_URL}/events`;
 const TIMEOUT_MS = 3000;
 
-// Envía un único evento. Un fallo externo se informa, pero nunca interrumpe el CRUD local.
 async function sendEvent({ action, title, description, payload, query_term }) {
   const evento = {
     source: 'rutamoto-lenin',

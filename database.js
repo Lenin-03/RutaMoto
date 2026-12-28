@@ -2,13 +2,12 @@ const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
 
-const dataDir = path.join(__dirname, 'data');
-fs.mkdirSync(dataDir, { recursive: true });
+const dbPath = process.env.RUTAMOTO_DB_PATH || path.join(__dirname, 'data', 'rodadas.sqlite');
+fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
-const db = new Database(path.join(dataDir, 'rodadas.sqlite'));
+const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
 
-// El esquema se crea una sola vez; los registros existentes se conservan.
 db.exec(`
   CREATE TABLE IF NOT EXISTS rodadas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
